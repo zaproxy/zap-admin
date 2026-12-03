@@ -128,20 +128,20 @@
         <name>Active scanner rules</name>
         <description>The release status Active Scanner rules</description>
         <author>ZAP Dev Team</author>
-        <version>84</version>
-        <file>ascanrules-release-84.zap</file>
+        <version>85</version>
+        <file>ascanrules-release-85.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update references and CVE links to avoid redirects.&lt;/li&gt;
-&lt;li&gt;Adjust stop checks in the Path Traversal scan rule to terminate sooner.&lt;/li&gt;
+&lt;li&gt;Update dependency.&lt;/li&gt;
+&lt;li&gt;Updated alert reference links aligning with recent website changes.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/ascanrules-v84/ascanrules-release-84.zap</url>
-        <hash>SHA-256:f3c0f8a9c1bcac5a8b43b63d219a698fc5656f96cf4ad4197f8b088d089d2d84</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/ascanrules-v85/ascanrules-release-85.zap</url>
+        <hash>SHA-256:9102c92f145db96c5c57cfbedac1d150998c880eaf2c83cfcd1a744f13ec60fc</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/active-scan-rules/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-10-08</date>
-        <size>5079966</size>
+        <date>2026-12-02</date>
+        <size>5098037</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -165,19 +165,19 @@
         <name>Active scanner rules (alpha)</name>
         <description>The alpha status Active Scanner rules</description>
         <author>ZAP Dev Team</author>
-        <version>58</version>
-        <file>ascanrulesAlpha-alpha-58.zap</file>
+        <version>59</version>
+        <file>ascanrulesAlpha-alpha-59.zap</file>
         <status>alpha</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Maintenance changes.&lt;/li&gt;
+&lt;li&gt;Updated alert reference links aligning with recent website changes.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/ascanrulesAlpha-v58/ascanrulesAlpha-alpha-58.zap</url>
-        <hash>SHA-256:9cdc660e9ce7f1e5bc2ceb5b64955c0e5b05d61b9014029a3d93cc295ad23be1</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/ascanrulesAlpha-v59/ascanrulesAlpha-alpha-59.zap</url>
+        <hash>SHA-256:b2114b9f5361ebde0c0295ae42fffffd20f9b9f9c0a17dbc51e08c1792433c94</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/active-scan-rules-alpha/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-07-13</date>
-        <size>400230</size>
+        <date>2026-12-02</date>
+        <size>400311</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -193,21 +193,20 @@
         <name>Active scanner rules (beta)</name>
         <description>The beta status Active Scanner rules</description>
         <author>ZAP Dev Team</author>
-        <version>67</version>
-        <file>ascanrulesBeta-beta-67.zap</file>
+        <version>68</version>
+        <file>ascanrulesBeta-beta-68.zap</file>
         <status>beta</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Dependency update.&lt;/li&gt;
-&lt;li&gt;Maintenance changes.&lt;/li&gt;
-&lt;li&gt;Update references and CVE links to avoid redirects.&lt;/li&gt;
+&lt;li&gt;Updated alert reference links aligning with recent OWASP website changes.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/ascanrulesBeta-v67/ascanrulesBeta-beta-67.zap</url>
-        <hash>SHA-256:81e84d592b1f7ad803470bcc8d8b659d4f7e21370546a482b606207e57a7db69</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/ascanrulesBeta-v68/ascanrulesBeta-beta-68.zap</url>
+        <hash>SHA-256:8bd739299cdcec606a69630e6635dc473b3c26d2eb24b26e70a94f8b774a367c</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/active-scan-rules-beta/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-10-08</date>
-        <size>1835494</size>
+        <date>2026-12-02</date>
+        <size>1891423</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -1994,19 +1993,20 @@ but if you encounter problems, please refer to the following:
         <name>MCP Integration</name>
         <description>An add-on that integrates MCP in ZAP.</description>
         <author>ZAP Dev Team</author>
-        <version>0.4.0</version>
-        <file>mcp-alpha-0.4.0.zap</file>
+        <version>0.5.0</version>
+        <file>mcp-alpha-0.5.0.zap</file>
         <status>alpha</status>
         <changes>&lt;h3&gt;Fixed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Allow MCP security key to be copied (Issue #9432)&lt;/li&gt;
+&lt;li&gt;Set the correct &lt;code&gt;Content-Length&lt;/code&gt; in JSON responses containing non-ASCII characters (Issue 9532).&lt;/li&gt;
+&lt;li&gt;Decode request bodies as UTF-8 so non-ASCII tool arguments are not corrupted (Issue 9576).&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/mcp-v0.4.0/mcp-alpha-0.4.0.zap</url>
-        <hash>SHA-256:4aef855074cdc1e19bc40d281fa52d72d8f73a249d4cada73c0aab808f4d12c0</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/mcp-v0.5.0/mcp-alpha-0.5.0.zap</url>
+        <hash>SHA-256:9d20780adcc7cdee465678e161b9a8cd5afc936a4d9a63066189b40dddf9eff5</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/mcp-integration/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-08-26</date>
-        <size>877974</size>
+        <date>2026-12-02</date>
+        <size>878478</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -2087,19 +2087,19 @@ but if you encounter problems, please refer to the following:
         <name>OAST Support</name>
         <description>Allows you to exploit out-of-band vulnerabilities</description>
         <author>ZAP Dev Team</author>
-        <version>0.26.0</version>
-        <file>oast-beta-0.26.0.zap</file>
+        <version>0.27.0</version>
+        <file>oast-beta-0.27.0.zap</file>
         <status>beta</status>
         <changes>&lt;h3&gt;Fixed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;An alert registered after its request was sent is now raised when its OAST payload is called back, instead of being dropped.&lt;/li&gt;
+&lt;li&gt;Generate Interactsh callback identifiers compatible with server 1.4.x.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/oast-v0.26.0/oast-beta-0.26.0.zap</url>
-        <hash>SHA-256:d1471b0bbcd75315d7d142bbd4675d950aefbd31ad39e999b6df8f09a97bda0e</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/oast-v0.27.0/oast-beta-0.27.0.zap</url>
+        <hash>SHA-256:5033d891da8f36142ed97e3a90e7e6cc20dac327b8b75ccf4f8720596ff640d5</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/oast-support/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-09-16</date>
-        <size>919141</size>
+        <date>2026-12-02</date>
+        <size>919671</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -2438,28 +2438,28 @@ but if you encounter problems, please refer to the following:
         <name>Passive scanner rules</name>
         <description>The release status Passive Scanner rules</description>
         <author>ZAP Dev Team</author>
-        <version>79</version>
-        <file>pscanrules-release-79.zap</file>
+        <version>80</version>
+        <file>pscanrules-release-80.zap</file>
         <status>release</status>
-        <changes>&lt;h3&gt;Added&lt;/h3&gt;
+        <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;The Server Side Technology Version with Known Vulnerabilities scan rule now also detects nginx versions with known vulnerabilities.&lt;/li&gt;
+&lt;li&gt;The Content Security Policy scan rule now:
+&lt;ul&gt;
+&lt;li&gt;also reports a missing or wildcard &lt;code&gt;base-uri&lt;/code&gt; directive.&lt;/li&gt;
+&lt;li&gt;accepts commas in &lt;code&gt;meta&lt;/code&gt; policies, treating each as a separate policy (as Chromium based browsers do, Firefox treats the content as a single policy) and notes this in the alerts.&lt;/li&gt;
+&lt;li&gt;reports, at Low threshold, &lt;code&gt;script-src&lt;/code&gt; policies which include &lt;code&gt;'wasm-unsafe-eval'&lt;/code&gt; (informational).&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The Content Security Policy scan rule now also reports a missing or wildcard &lt;code&gt;base-uri&lt;/code&gt; directive.&lt;/li&gt;
-&lt;li&gt;Updated the Apache HTTP Server known vulnerabilities, and replaced non-breaking spaces in their descriptions.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Viewstate scan rule: reduce false positives for IP addresses, no longer matching assembly version numbers (e.g. &lt;code&gt;Version=12.0.0.0&lt;/code&gt;), invalid addresses (e.g. &lt;code&gt;999.999.999.999&lt;/code&gt;) or parts of longer dotted number sequences.&lt;/li&gt;
+&lt;/li&gt;
+&lt;li&gt;The User Controlled Open Redirect scan rule now detects redirects with all redirection status codes (e.g. 303, 307, 308), not just 301 and 302.&lt;/li&gt;
+&lt;li&gt;Update dependencies.&lt;/li&gt;
+&lt;li&gt;Updated alert reference links aligning with recent OWASP website changes.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/pscanrules-v79/pscanrules-release-79.zap</url>
-        <hash>SHA-256:824545a0c66bb0525f614153e6aee80ed10ae6a133d1624deddf85c219f6ba2d</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/pscanrules-v80/pscanrules-release-80.zap</url>
+        <hash>SHA-256:2a5834dad8a0ff63e2509f2da407093e2e45346aa7f8ad0f6a0924b98788eda3</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-18</date>
-        <size>5659119</size>
+        <date>2026-12-02</date>
+        <size>6257671</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -2478,23 +2478,20 @@ but if you encounter problems, please refer to the following:
         <name>Passive scanner rules (alpha)</name>
         <description>The alpha status Passive Scanner rules</description>
         <author>ZAP Dev Team</author>
-        <version>49</version>
-        <file>pscanrulesAlpha-alpha-49.zap</file>
+        <version>50</version>
+        <file>pscanrulesAlpha-alpha-50.zap</file>
         <status>alpha</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Maintenance changes.&lt;/li&gt;
-&lt;li&gt;The scan rules now have new tags for the OWASP Top 10 2025.&lt;/li&gt;
-&lt;li&gt;The Fetch Metadata Request Headers scan rule now has alert tags for the Top 10 2021 and 2017.&lt;/li&gt;
-&lt;li&gt;The Full Path Disclosure scan rule now also has an alert tag for the 2017 Top 10.&lt;/li&gt;
-&lt;li&gt;Depends on an updated version of the Common Library add-on.&lt;/li&gt;
+&lt;li&gt;Updated alert reference links aligning with recent OWASP website changes.&lt;/li&gt;
+&lt;li&gt;Update dependency.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/pscanrulesAlpha-v49/pscanrulesAlpha-alpha-49.zap</url>
-        <hash>SHA-256:d84cdfc74de68dfbefda002aad26a021f959b8e59f79847b3e46a88ca9cb0795</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/pscanrulesAlpha-v50/pscanrulesAlpha-alpha-50.zap</url>
+        <hash>SHA-256:92b7a782fe075605f9d47d21c481f1ae60ad49699a74dd50e5c0f175fd08250b</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules-alpha/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-04-14</date>
-        <size>541651</size>
+        <date>2026-12-02</date>
+        <size>551494</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -2801,20 +2798,20 @@ but if you encounter problems, please refer to the following:
         <name>Retire.js</name>
         <description>Use Retire.js to identify vulnerable or out-dated JavaScript packages.</description>
         <author>Nikita Mundhada and the ZAP Dev Team</author>
-        <version>0.69.0</version>
-        <file>retire-release-0.69.0.zap</file>
+        <version>0.70.0</version>
+        <file>retire-release-0.70.0.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Maintenance changes.&lt;/li&gt;
 &lt;li&gt;Updated with upstream retire.js pattern changes.&lt;/li&gt;
+&lt;li&gt;Updated alert reference links aligning with recent OWASP website changes.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/retire-v0.69.0/retire-release-0.69.0.zap</url>
-        <hash>SHA-256:11510b96a24fe2e18251c8166d26148c19c7853bf11353c684e02a996ca5129c</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/retire-v0.70.0/retire-release-0.70.0.zap</url>
+        <hash>SHA-256:aacdfd3e53ad91c62dee0f41098d6d22290f66739193aacac5ead8fb5ad6060f</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/retire.js/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-16</date>
-        <size>1053682</size>
+        <date>2026-12-02</date>
+        <size>1055384</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -3356,19 +3353,19 @@ but if you encounter problems, please refer to the following:
         <name>Linux WebDrivers</name>
         <description>Linux WebDrivers for Firefox and Chrome.</description>
         <author>ZAP Dev Team</author>
-        <version>236</version>
-        <file>webdriverlinux-release-236.zap</file>
+        <version>237</version>
+        <file>webdriverlinux-release-237.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update ChromeDriver to 158.0.8127.88.&lt;/li&gt;
+&lt;li&gt;Update ChromeDriver to 158.0.8127.107.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverlinux-v236/webdriverlinux-release-236.zap</url>
-        <hash>SHA-256:a214775eb146e8a624854be9c1c7c5c380509cdb0175c3531a37a026e80ecfff</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverlinux-v237/webdriverlinux-release-237.zap</url>
+        <hash>SHA-256:7ef600e4028beb5564a247405cdf849dc9767bf6c315cc07dc28f476d2364cc2</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/linux-webdrivers/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-24</date>
-        <size>18159017</size>
+        <date>2026-12-02</date>
+        <size>18582603</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_webdriverlinux>
     <addon>webdrivermacos</addon>
@@ -3376,19 +3373,19 @@ but if you encounter problems, please refer to the following:
         <name>macOS WebDrivers</name>
         <description>macOS WebDrivers for Firefox and Chrome.</description>
         <author>ZAP Dev Team</author>
-        <version>236</version>
-        <file>webdrivermacos-release-236.zap</file>
+        <version>237</version>
+        <file>webdrivermacos-release-237.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update ChromeDriver to 158.0.8127.88.&lt;/li&gt;
+&lt;li&gt;Update ChromeDriver to 158.0.8127.107.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdrivermacos-v236/webdrivermacos-release-236.zap</url>
-        <hash>SHA-256:2653bd8fd6a552ef263eeae40bd9bc62cfdbbc91c8d563dfb06459588094d074</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdrivermacos-v237/webdrivermacos-release-237.zap</url>
+        <hash>SHA-256:46fc0bd6de6a743de75d1d11110fac0e705327a8933ecd1539b4e49f5e3945bd</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/macos-webdrivers/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-24</date>
-        <size>26768300</size>
+        <date>2026-12-02</date>
+        <size>26793081</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_webdrivermacos>
     <addon>webdriverwindows</addon>
@@ -3396,19 +3393,19 @@ but if you encounter problems, please refer to the following:
         <name>Windows WebDrivers</name>
         <description>Windows WebDrivers for Firefox and Chrome.</description>
         <author>ZAP Dev Team</author>
-        <version>237</version>
-        <file>webdriverwindows-release-237.zap</file>
+        <version>238</version>
+        <file>webdriverwindows-release-238.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update ChromeDriver to 158.0.8127.88.&lt;/li&gt;
+&lt;li&gt;Update ChromeDriver to 158.0.8127.107.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverwindows-v237/webdriverwindows-release-237.zap</url>
-        <hash>SHA-256:e9a1d90a14cb547561fce85eb11fd8c4ec6356dfe6df020a162f163dacb0a8cf</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverwindows-v238/webdriverwindows-release-238.zap</url>
+        <hash>SHA-256:bd1e719617269ea89bb2cccc52d8c7ac33e8d0e7bdb2abcd8ebc4b3a6b49fa09</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/windows-webdrivers/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-24</date>
-        <size>25509458</size>
+        <date>2026-12-02</date>
+        <size>25456772</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_webdriverwindows>
     <addon>websocket</addon>
