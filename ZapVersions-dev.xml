@@ -2,12 +2,12 @@
 <ZAP>
     <core>
         <version>2.17.1</version>
-        <daily-version>D-2026-11-25</daily-version>
+        <daily-version>D-2026-12-03</daily-version>
         <daily>
-            <url>https://github.com/zaproxy/zaproxy/releases/download/w2026-11-25/ZAP_WEEKLY_D-2026-11-25.zip</url>
-            <file>ZAP_WEEKLY_D-2026-11-25.zip</file>
-            <hash>SHA-256:1ad499a83145b97915edc27c1615d22eac408934b93922fc907f6b8c0701eca0</hash>
-            <size>333192702</size>
+            <url>https://github.com/zaproxy/zaproxy/releases/download/w2026-12-03/ZAP_WEEKLY_D-2026-12-03.zip</url>
+            <file>ZAP_WEEKLY_D-2026-12-03.zip</file>
+            <hash>SHA-256:a64ac0ec88d9808e2105fb3b7366a70425c6600b5218ea038b7fd28b3dab4d24</hash>
+            <size>333585087</size>
         </daily>
         <windows32>
             <url>https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2_17_1_windows-x32.exe</url>
