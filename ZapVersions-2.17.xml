@@ -2537,23 +2537,37 @@ but if you encounter problems, please refer to the following:
         <name>OWASP PTK</name>
         <description>Adds the OWASP PTK extension to browsers launched from ZAP.</description>
         <author>ZAP Dev Team</author>
-        <version>0.11.0</version>
-        <file>ptk-beta-0.11.0.zap</file>
+        <version>0.12.0</version>
+        <file>ptk-beta-0.12.0.zap</file>
         <status>beta</status>
         <changes>&lt;h3&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Wait for authentication to finish before PTK starts, when the Client Spider is run as a user.&lt;/li&gt;
+&lt;li&gt;Support structured IAST v2/v3 finding imports and owner-bound publication acknowledgements.&lt;/li&gt;
+&lt;li&gt;Require native browser-capture readiness before PTK-owned Selenium browsers begin scanning.&lt;/li&gt;
+&lt;li&gt;Show the PTK rules in the Global Scan Policy Manager (read-only for now).&lt;/li&gt;
+&lt;li&gt;The PTK rules and their alerts, including the example alerts, are tagged with the ZAP scan policy
+tags (e.g. POLICY_QA_STD), so that tag-based scan policies can select them.&lt;/li&gt;
+&lt;li&gt;The alerts of the DAST rules which find the same issues as ZAP scan rules are tagged with
+TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the scan policy tags.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;IAST scan to run in the active scan rule by default.&lt;/li&gt;
+&lt;li&gt;Bundle Full PTK 10.0.0 for Chromium and Firefox, including its updated DAST payloads and IAST/SAST catalogues.&lt;/li&gt;
+&lt;li&gt;Keep an in-scope active-scan seed for context-only and multiple-start-node targets when the original host process identifies one safely.&lt;/li&gt;
+&lt;li&gt;Depend on commonlib 1.45.0 or later.&lt;/li&gt;
+&lt;li&gt;The PTK active scan rule no longer has the scan policy tags, the PTK rules have their own.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Do not close ZAP browsers that are not owned by PTK when the global Selenium hook runs.&lt;/li&gt;
+&lt;li&gt;Serve manual PTK configuration to unowned browsers without starting unattended scans.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy-addons/ptk/releases/download/v0.11.0/ptk-beta-0.11.0.zap</url>
-        <hash>SHA-256:24dc508dcf9e5fa2a5ba4524560ed60594a9aadeb6127d2f1b9a8e713eec3c95</hash>
+        <url>https://github.com/zaproxy-addons/ptk/releases/download/v0.12.0/ptk-beta-0.12.0.zap</url>
+        <hash>SHA-256:d431a91a5344209cb1f826b6be26856269488b8be5579ddc008e4b22286ac992</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/owasp-ptk/</info>
         <repo>https://github.com/DenisPodgurskii/ZAP_PTK</repo>
-        <date>2026-11-18</date>
-        <size>22789499</size>
+        <date>2026-12-16</date>
+        <size>23518903</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -2563,6 +2577,7 @@ but if you encounter problems, please refer to the following:
                 </addon>
                 <addon>
                     <id>commonlib</id>
+                    <version>&gt;=1.45.0</version>
                 </addon>
                 <addon>
                     <id>selenium</id>
