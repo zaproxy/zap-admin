@@ -252,30 +252,33 @@
         <name>Authentication Helper</name>
         <description>Helps identify and set up authentication handling</description>
         <author>ZAP Dev Team</author>
-        <version>0.44.0</version>
-        <file>authhelper-beta-0.44.0.zap</file>
+        <version>0.45.0</version>
+        <file>authhelper-beta-0.45.0.zap</file>
         <status>beta</status>
         <changes>&lt;h3&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;AI Assisted Authentication&lt;/li&gt;
-&lt;li&gt;Record requests whose sending failed (for example DNS failure) in the diagnostics, with a synthetic response describing the failure reason, when the network add-on supports it.&lt;/li&gt;
-&lt;li&gt;Support for the Authentication Report with OAuth2.&lt;/li&gt;
+&lt;li&gt;Report failed authentication verification, including the verification request, in the diagnostics and the Authentication Report.&lt;/li&gt;
+&lt;li&gt;Include the matching context and the logged in/out indicator matches for each message in the diagnostics of the Authentication Report.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;session_status&lt;/code&gt; type of the &lt;code&gt;diagnostics&lt;/code&gt; job, which records the whole plan and gives the authentication status of the Authentication Report from whether the requests made (or the polls, with poll verification) were authenticated, instead of from the logins.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;The Authentication Tester dialog now remembers the last authentication method used and selects it by default next time it's opened.&lt;/li&gt;
-&lt;li&gt;With the &lt;code&gt;auth_on_failure&lt;/code&gt; diagnostics type, the last step is also retained (with its screenshot), not just the error step.&lt;/li&gt;
+&lt;li&gt;Log when authenticating in existing browsers in Browser and Client Script Based Authentication.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Fixed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Handle cookies without a value in Header Based Session Management.&lt;/li&gt;
+&lt;li&gt;Detect authentication, session management, and verification requests from the Client Spider (Issue 9523).&lt;/li&gt;
+&lt;li&gt;Report the pass count failure detail in the Authentication Report for browser based authentication, instead of for the other methods.&lt;/li&gt;
+&lt;li&gt;Client Script Authentication did not use the credentials to identify the authentication request, so in multi-step logins the first step could be used instead.&lt;/li&gt;
+&lt;li&gt;Browser and Client Script Based Authentication could not verify logins whose authentication request redirects, when verifying the responses.&lt;/li&gt;
+&lt;li&gt;The messages of imported diagnostics were all shown as proxied, the authentication and manual requests are now shown as such.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/authhelper-v0.44.0/authhelper-beta-0.44.0.zap</url>
-        <hash>SHA-256:40a52308a5d40074222f1d669712c7f59e0d9a35a948b5bb7f8e00057c01f5a0</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/authhelper-v0.45.0/authhelper-beta-0.45.0.zap</url>
+        <hash>SHA-256:ac6b56f5eb53fee44711cd79c7683044974e1187730304ee16f94763badf5bb5</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-03</date>
-        <size>1892916</size>
+        <date>2026-12-18</date>
+        <size>2030323</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -527,30 +530,37 @@
         <name>Client Side Integration</name>
         <description>Exposes client (browser) side information in ZAP using Firefox and Chrome extensions.</description>
         <author>ZAP Dev Team</author>
-        <version>0.35.0</version>
-        <file>client-alpha-0.35.0.zap</file>
+        <version>0.36.0</version>
+        <file>client-alpha-0.36.0.zap</file>
         <status>alpha</status>
         <changes>&lt;h3&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Notify when browser is ready, once everything that runs on browser launch (e.g. authentication) has completed.&lt;/li&gt;
-&lt;li&gt;Added method to get the user the scan is run as.&lt;/li&gt;
+&lt;li&gt;Client passive scan rules are now shown in the Global Scan Policy Manager.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Depend on newer version of Common Library add-on.&lt;/li&gt;
+&lt;li&gt;Added OWASP Top Ten, WSTG and policy alert tags to the client passive scan rules.&lt;/li&gt;
+&lt;li&gt;Set the browser page load timeout, when using the adaptive wait strategy, to twice the adaptive timeout, so that pages which never finish loading no longer delay the spider.&lt;/li&gt;
+&lt;li&gt;No longer write the unused &lt;code&gt;localzapurl&lt;/code&gt; item to the browser local storage on launch.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Fixed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Typos in help content.&lt;/li&gt;
+&lt;li&gt;Clear the Client Map when the session changes in daemon/command line mode, it was only cleared when the GUI was shown.&lt;/li&gt;
+&lt;li&gt;Wait for the browser to load the ZAP callback page when configuring the browser extension on launch, instead of failing if the page is not usable yet, for example in Firefox when the page load strategy is &lt;code&gt;none&lt;/code&gt;.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/client-v0.35.0/client-alpha-0.35.0.zap</url>
-        <hash>SHA-256:8d9128871abc99096f4a7865eee146bcd9191e48918965cf4aed981b09fe16c4</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/client-v0.36.0/client-alpha-0.36.0.zap</url>
+        <hash>SHA-256:bf2a552d3a242731bdd116561bc6f4e2fa0041303b1e05061fff5c15b1891d26</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/client-side-integration/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-18</date>
-        <size>6464215</size>
+        <date>2026-12-18</date>
+        <size>6471370</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
                 <addon>
                     <id>commonlib</id>
-                    <version>&gt;=1.43.0</version>
+                    <version>&gt;=1.45.0</version>
                 </addon>
                 <addon>
                     <id>database</id>
@@ -744,23 +754,45 @@ to find and add subdomains to the Sites Tree.&lt;/li&gt;
         <name>Dev Add-on</name>
         <description>An add-on to help with development of ZAP.</description>
         <author>ZAP Dev Team</author>
-        <version>0.10.0</version>
-        <file>dev-alpha-0.10.0.zap</file>
+        <version>0.11.0</version>
+        <file>dev-alpha-0.11.0.zap</file>
         <status>alpha</status>
         <changes>&lt;h3&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Basic CSRF test app.&lt;/li&gt;
-&lt;li&gt;Page with input elements that appear after a delay and off the displayed screen.&lt;/li&gt;
-&lt;li&gt;Auth app which uses multiple (faked) domains.&lt;/li&gt;
-&lt;li&gt;An auth example where there's a div that may obscure the login fields.&lt;/li&gt;
+&lt;li&gt;Add more auth examples:&lt;/li&gt;
+&lt;li&gt;Login form with existing (invalid) values for the credentials.&lt;/li&gt;
+&lt;li&gt;A div that may obscure the login fields with all requiring scrolling.&lt;/li&gt;
+&lt;li&gt;Login with a non std header and unrelated (but required) cookies.&lt;/li&gt;
+&lt;li&gt;Login with no link to the login form. Access is only via a redirect to a one time URL.&lt;/li&gt;
+&lt;li&gt;Login with fields under shadow DOM.&lt;/li&gt;
+&lt;li&gt;Login where the session token is base64 encoded when passed to the browser.&lt;/li&gt;
+&lt;li&gt;HTML page with input elements added with increasing delays.&lt;/li&gt;
+&lt;li&gt;A mock MS online login.&lt;/li&gt;
+&lt;li&gt;Login using HTTP basic authentication.&lt;/li&gt;
+&lt;li&gt;A mock MS online login which uses a popup window.&lt;/li&gt;
+&lt;li&gt;A login which requires a client certificate.&lt;/li&gt;
+&lt;li&gt;A mock OAuth2 authorization server, supporting all four grant types (authorization code with PKCE, client credentials, password, and refresh token, with the refresh token rotated on every use), an RFC 7662 token introspection endpoint, plus a demo relying-party app. Optional test-only token request params (&lt;code&gt;expires_in&lt;/code&gt;, &lt;code&gt;require_client_auth_method&lt;/code&gt;, &lt;code&gt;simulate_error&lt;/code&gt;, &lt;code&gt;refresh_error&lt;/code&gt;, &lt;code&gt;revoke_refreshed&lt;/code&gt;, &lt;code&gt;fail_after&lt;/code&gt;, &lt;code&gt;omit_expires_in&lt;/code&gt;) allow manually exercising token expiry, strict client authentication checking, refresh token failures, access tokens that are revoked after being refreshed, and failure responses that a real IdP can't be configured to produce on demand.&lt;/li&gt;
+&lt;li&gt;The state of the test apps (e.g. the tokens issued) is reset when the ZAP session changes.&lt;/li&gt;
+&lt;li&gt;A &amp;quot;full&amp;quot; app section with a simple form-based authenticated app containing injection vulnerabilities.&lt;/li&gt;
+&lt;li&gt;Random pages (/rnd/simple) for testing spider scalability — configurable number of pages and links per page, generated on the fly.&lt;/li&gt;
+&lt;li&gt;Allow other add-ons to plug their own test apps into the dev server (&lt;code&gt;ExtensionDev.getTestServer()&lt;/code&gt;, &lt;code&gt;TestProxyServer.addDirectory&lt;/code&gt; / &lt;code&gt;removeDirectory&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Allow test apps to stream responses, for example ones which trickle in or never finish, with a reusable &lt;code&gt;StreamPage&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Reusable pages and directory for token based test apps (&lt;code&gt;JsonTokenLoginPage&lt;/code&gt;, &lt;code&gt;TokenVerificationPage&lt;/code&gt;, &lt;code&gt;TokenProtectedPage&lt;/code&gt;, &lt;code&gt;TokenAccessCountsPage&lt;/code&gt;, &lt;code&gt;TokenAuthDirectory&lt;/code&gt;), used by the OpenAPI simple auth app and the test apps of other add-ons. The &lt;code&gt;TokenAuthDirectory&lt;/code&gt; has a config page (&lt;code&gt;TokenAuthConfigPage&lt;/code&gt;) to reject all of the tokens after a number of authorised requests.&lt;/li&gt;
+&lt;li&gt;Serve &lt;code&gt;.wsdl&lt;/code&gt;, &lt;code&gt;.xml&lt;/code&gt;, and &lt;code&gt;.graphql&lt;/code&gt; static files with the appropriate content type.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Update minimum ZAP version to 2.17.0.&lt;/li&gt;
+&lt;li&gt;The static files of the test apps are now in &lt;code&gt;&amp;lt;ZAP home&amp;gt;/addOnData/dev/server&lt;/code&gt; instead of &lt;code&gt;&amp;lt;ZAP home&amp;gt;/dev-add-on&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The OpenAPI simple auth app (&lt;code&gt;/api/openapi/simple-auth&lt;/code&gt;) is a &lt;code&gt;TokenAuthDirectory&lt;/code&gt;, with the access counts and config pages, and its definition has 3 operations (&lt;code&gt;GET&lt;/code&gt;, &lt;code&gt;POST&lt;/code&gt; and &lt;code&gt;PUT&lt;/code&gt;).&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/dev-v0.10.0/dev-alpha-0.10.0.zap</url>
-        <hash>SHA-256:f749b0ec8d593fc16ec5798ce1e3668ceeb7d965dcaf029ae039acf5ebabe09a</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/dev-v0.11.0/dev-alpha-0.11.0.zap</url>
+        <hash>SHA-256:3b6c46728d16007b72d050fc98c0f66c1d6c5954035d32a1c49e76ecbd8f0e11</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/dev-add-on/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2025-05-15</date>
-        <size>182901</size>
-        <not-before-version>2.16.0</not-before-version>
+        <date>2026-12-18</date>
+        <size>324409</size>
+        <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
                 <addon>
@@ -769,7 +801,7 @@ to find and add subdomains to the Sites Tree.&lt;/li&gt;
                 </addon>
                 <addon>
                     <id>network</id>
-                    <version>&gt;=0.7.0</version>
+                    <version>&gt;=0.34.0</version>
                 </addon>
             </addons>
         </dependencies>
@@ -2066,20 +2098,24 @@ but if you encounter problems, please refer to the following:
         <name>Network</name>
         <description>Provides core networking capabilities.</description>
         <author>ZAP Dev Team</author>
-        <version>0.33.0</version>
-        <file>network-beta-0.33.0.zap</file>
+        <version>0.34.0</version>
+        <file>network-beta-0.34.0.zap</file>
         <status>beta</status>
-        <changes>&lt;h3&gt;Fixed&lt;/h3&gt;
+        <changes>&lt;h3&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Do not resolve host names locally when using a SOCKSv5 proxy with remote DNS resolution, regressed since the HTTP client update in version 0.30.0.&lt;/li&gt;
-&lt;li&gt;Typos in help content.&lt;/li&gt;
+&lt;li&gt;Allow handlers of the HTTP servers to stream responses, for responses that trickle in or are open for a long time. A &lt;code&gt;ChunkedOutputStream&lt;/code&gt; is provided to send chunked responses.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Update dependency.&lt;/li&gt;
+&lt;li&gt;Maintenance change to update the request header if the send failed.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/network-v0.33.0/network-beta-0.33.0.zap</url>
-        <hash>SHA-256:383f816fd5663d359f7bbde662f9a4aaf3fc9de8c59053a4abf7551e3a87d56f</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/network-v0.34.0/network-beta-0.34.0.zap</url>
+        <hash>SHA-256:fdf87e204c534f0133a75396e3430796c258a40686bcbcfd5a2fa89af6403c54</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/network/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-03</date>
-        <size>26139681</size>
+        <date>2026-12-18</date>
+        <size>26288452</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_network>
     <addon>oast</addon>
@@ -2813,20 +2849,19 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
         <name>Retire.js</name>
         <description>Use Retire.js to identify vulnerable or out-dated JavaScript packages.</description>
         <author>Nikita Mundhada and the ZAP Dev Team</author>
-        <version>0.70.0</version>
-        <file>retire-release-0.70.0.zap</file>
+        <version>0.71.0</version>
+        <file>retire-release-0.71.0.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Updated with upstream retire.js pattern changes.&lt;/li&gt;
-&lt;li&gt;Updated alert reference links aligning with recent OWASP website changes.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/retire-v0.70.0/retire-release-0.70.0.zap</url>
-        <hash>SHA-256:aacdfd3e53ad91c62dee0f41098d6d22290f66739193aacac5ead8fb5ad6060f</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/retire-v0.71.0/retire-release-0.71.0.zap</url>
+        <hash>SHA-256:a1a5877f2f8de02e70d53cf6724ff127396eb9ec6a9320b06ba30b4d8b49897b</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/retire.js/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-12-02</date>
-        <size>1055384</size>
+        <date>2026-12-18</date>
+        <size>1056865</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -2978,19 +3013,19 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
         <name>Selenium</name>
         <description>WebDriver provider and includes HtmlUnit browser</description>
         <author>ZAP Dev Team</author>
-        <version>15.62.0</version>
-        <file>selenium-release-15.62.0.zap</file>
+        <version>15.63.0</version>
+        <file>selenium-release-15.63.0.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update Selenium to version 4.54.0.&lt;/li&gt;
+&lt;li&gt;Update Selenium to version 4.55.0.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/selenium-v15.62.0/selenium-release-15.62.0.zap</url>
-        <hash>SHA-256:24d06ad871bbdeced48dfbd561cb8179fbad3dccc86e33d149748bec0da4b7ab</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/selenium-v15.63.0/selenium-release-15.63.0.zap</url>
+        <hash>SHA-256:528de31ea40eac5654ab083cb6e22ac20d7cce34f15d27024e16a5cc11a8fa15</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/selenium/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-24</date>
-        <size>37651916</size>
+        <date>2026-12-18</date>
+        <size>37956961</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -3328,27 +3363,20 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
         <name>Technology Detection</name>
         <description>Technology detection using various fingerprints and identifiers.</description>
         <author>ZAP Dev Team</author>
-        <version>21.59.0</version>
-        <file>wappalyzer-release-21.59.0.zap</file>
+        <version>21.60.0</version>
+        <file>wappalyzer-release-21.60.0.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Updated with enthec upstream icon and pattern changes.&lt;/li&gt;
-&lt;li&gt;Simple DOM patterns are now only attempted against HTML responses, like DOM patterns.&lt;/li&gt;
-&lt;li&gt;HTML patterns are no longer attempted against JavaScript, CSS, or JSON responses.&lt;/li&gt;
-&lt;li&gt;Improved performance on large responses by parsing the response once per scan instead of once per technology.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Typos in help content.&lt;/li&gt;
-&lt;li&gt;Match CSS patterns against the content of style elements instead of the whole response.&lt;/li&gt;
+&lt;li&gt;Dependency update.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/wappalyzer-v21.59.0/wappalyzer-release-21.59.0.zap</url>
-        <hash>SHA-256:f974f5d68fbbe091ccb6e84d1778b5a8d33c255c3d66b8612853f99cae13268c</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/wappalyzer-v21.60.0/wappalyzer-release-21.60.0.zap</url>
+        <hash>SHA-256:2346849f9687b243c31879406bcb96d5a5d72913da8354a23cd72edf03a3eb9b</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/technology-detection/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-11-04</date>
-        <size>32417703</size>
+        <date>2026-12-18</date>
+        <size>32543753</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
@@ -3368,19 +3396,19 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
         <name>Linux WebDrivers</name>
         <description>Linux WebDrivers for Firefox and Chrome.</description>
         <author>ZAP Dev Team</author>
-        <version>238</version>
-        <file>webdriverlinux-release-238.zap</file>
+        <version>239</version>
+        <file>webdriverlinux-release-239.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update ChromeDriver to 159.0.8154.59.&lt;/li&gt;
+&lt;li&gt;Update ChromeDriver to 159.0.8154.112.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverlinux-v238/webdriverlinux-release-238.zap</url>
-        <hash>SHA-256:25d620f72dca04e6ff4cf7c7f649cf574fb2cc55136d9f2c8bdad6ed47d5269a</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverlinux-v239/webdriverlinux-release-239.zap</url>
+        <hash>SHA-256:8ad0f51d85fc036e704659bf57a55b476b5954a1809f1c1f952ba4bc3a24848c</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/linux-webdrivers/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-12-12</date>
-        <size>18026544</size>
+        <date>2026-12-18</date>
+        <size>18365241</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_webdriverlinux>
     <addon>webdrivermacos</addon>
@@ -3388,19 +3416,19 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
         <name>macOS WebDrivers</name>
         <description>macOS WebDrivers for Firefox and Chrome.</description>
         <author>ZAP Dev Team</author>
-        <version>238</version>
-        <file>webdrivermacos-release-238.zap</file>
+        <version>239</version>
+        <file>webdrivermacos-release-239.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update ChromeDriver to 159.0.8154.59.&lt;/li&gt;
+&lt;li&gt;Update ChromeDriver to 159.0.8154.112.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdrivermacos-v238/webdrivermacos-release-238.zap</url>
-        <hash>SHA-256:78cc6755e2ef7571a12cf09f50e0d5c9787dda40db092e00f5c07c190cf9a8df</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdrivermacos-v239/webdrivermacos-release-239.zap</url>
+        <hash>SHA-256:d70442a87bdcf86af6df094594a0142ee7c66f7a450b4e975ebbb56cd78793ce</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/macos-webdrivers/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-12-12</date>
-        <size>26736242</size>
+        <date>2026-12-18</date>
+        <size>26867207</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_webdrivermacos>
     <addon>webdriverwindows</addon>
@@ -3408,19 +3436,19 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
         <name>Windows WebDrivers</name>
         <description>Windows WebDrivers for Firefox and Chrome.</description>
         <author>ZAP Dev Team</author>
-        <version>239</version>
-        <file>webdriverwindows-release-239.zap</file>
+        <version>240</version>
+        <file>webdriverwindows-release-240.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Update ChromeDriver to 159.0.8154.59.&lt;/li&gt;
+&lt;li&gt;Update ChromeDriver to 159.0.8154.112.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverwindows-v239/webdriverwindows-release-239.zap</url>
-        <hash>SHA-256:4a0fb32143a44e4aa8bae6c6de92f2c85304bb25e51b9559853f744fe1bddd39</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/webdriverwindows-v240/webdriverwindows-release-240.zap</url>
+        <hash>SHA-256:1150e763f89bc172d5ff9c272879d264d5bca666941688351f82e3493c97750e</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/windows-webdrivers/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-12-12</date>
-        <size>25353528</size>
+        <date>2026-12-18</date>
+        <size>25380005</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_webdriverwindows>
     <addon>websocket</addon>
