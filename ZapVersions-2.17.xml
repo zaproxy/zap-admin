@@ -2573,37 +2573,33 @@ but if you encounter problems, please refer to the following:
         <name>OWASP PTK</name>
         <description>Adds the OWASP PTK extension to browsers launched from ZAP.</description>
         <author>ZAP Dev Team</author>
-        <version>0.12.0</version>
-        <file>ptk-beta-0.12.0.zap</file>
+        <version>0.13.0</version>
+        <file>ptk-beta-0.13.0.zap</file>
         <status>beta</status>
-        <changes>&lt;h3&gt;Added&lt;/h3&gt;
+        <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Support structured IAST v2/v3 finding imports and owner-bound publication acknowledgements.&lt;/li&gt;
-&lt;li&gt;Require native browser-capture readiness before PTK-owned Selenium browsers begin scanning.&lt;/li&gt;
-&lt;li&gt;Show the PTK rules in the Global Scan Policy Manager (read-only for now).&lt;/li&gt;
-&lt;li&gt;The PTK rules and their alerts, including the example alerts, are tagged with the ZAP scan policy
-tags (e.g. POLICY_QA_STD), so that tag-based scan policies can select them.&lt;/li&gt;
-&lt;li&gt;The alerts of the DAST rules which find the same issues as ZAP scan rules are tagged with
-TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the scan policy tags.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Bundle Full PTK 10.0.0 for Chromium and Firefox, including its updated DAST payloads and IAST/SAST catalogues.&lt;/li&gt;
-&lt;li&gt;Keep an in-scope active-scan seed for context-only and multiple-start-node targets when the original host process identifies one safely.&lt;/li&gt;
-&lt;li&gt;Depend on commonlib 1.45.0 or later.&lt;/li&gt;
-&lt;li&gt;The PTK active scan rule no longer has the scan policy tags, the PTK rules have their own.&lt;/li&gt;
+&lt;li&gt;The PTK active scan rule (230000) has the superset of the scan policy tags of the PTK DAST and IAST rules,
+as it needs to be in a policy for any of them to be run.&lt;/li&gt;
+&lt;li&gt;The PTK SAST alerts have the passive source, so that they are treated like other passive alerts
+(e.g. by the Automation Framework passiveScan-wait alert tests).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Fixed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Do not close ZAP browsers that are not owned by PTK when the global Selenium hook runs.&lt;/li&gt;
-&lt;li&gt;Serve manual PTK configuration to unowned browsers without starting unattended scans.&lt;/li&gt;
+&lt;li&gt;PTK alerts without a captured message are raised on the matching message in the Sites tree,
+previously a copy of that message was stored for each alert, with the active scan history type.&lt;/li&gt;
+&lt;li&gt;PTK alerts with an input vector longer than 256 characters, or a parameter or attack longer than 32768 characters,
+were not stored (the database rejected them), which could also leave the browser waiting several minutes to close.&lt;/li&gt;
+&lt;li&gt;Browsers launched by ZAP without the PTK browser extension (e.g. if it is disabled in the Selenium options)
+are ignored by PTK, previously their close was delayed while waiting for PTK and a misleading warning logged.&lt;/li&gt;
+&lt;li&gt;PTK alerts with a captured message whose URL has an encoded hash (%23) in its path or query
+are raised on the correct URL, previously the URL was truncated at the encoded hash as if it were a fragment.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy-addons/ptk/releases/download/v0.12.0/ptk-beta-0.12.0.zap</url>
-        <hash>SHA-256:d431a91a5344209cb1f826b6be26856269488b8be5579ddc008e4b22286ac992</hash>
+        <url>https://github.com/zaproxy-addons/ptk/releases/download/v0.13.0/ptk-beta-0.13.0.zap</url>
+        <hash>SHA-256:f9cd9681523eaca1e612b2515bef8c394ded229ceafb0985fcd7af6789808b2b</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/owasp-ptk/</info>
         <repo>https://github.com/DenisPodgurskii/ZAP_PTK</repo>
-        <date>2026-12-16</date>
-        <size>23518903</size>
+        <date>2026-12-23</date>
+        <size>23521725</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
