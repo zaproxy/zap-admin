@@ -749,6 +749,35 @@ to find and add subdomains to the Sites Tree.&lt;/li&gt;
         <size>23342827</size>
         <not-before-version>2.17.0</not-before-version>
     </addon_database>
+    <addon>decodebox</addon>
+    <addon_decodebox>
+        <name>DecodeBox</name>
+        <description>OWASP DecodeBox workbench add-on for ZAP — encode, decode, hash, inspect, and auto-detect data using the DecodeBox SDK.</description>
+        <author>Mohammad Hossein Sadeghian</author>
+        <version>0.1.5</version>
+        <file>decodebox-alpha-0.1.5.zap</file>
+        <status>alpha</status>
+        <changes>&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Nest DecodeBox help under &lt;strong&gt;ZAP User Guide &amp;gt; Add Ons&lt;/strong&gt; using &lt;code&gt;ZapTocView&lt;/code&gt; and add the DecodeBox help icon.&lt;/li&gt;
+&lt;li&gt;Package the Follow ZAP Theme fix from &lt;code&gt;main&lt;/code&gt; in a clean tagged release (previously only included in the replaced &lt;code&gt;0.1.4&lt;/code&gt; download).&lt;/li&gt;
+&lt;/ul&gt;</changes>
+        <url>https://github.com/zaproxy-addons/decodebox/releases/download/v0.1.5/decodebox-alpha-0.1.5.zap</url>
+        <hash>SHA-256:4aee9b89b8358575c814ab2d8d695d0ef96c2739ae2357d1cfc57451b42352b1</hash>
+        <info>https://decodebox.owasp.org/</info>
+        <repo>https://github.com/m4sh-wacker/DecodeBox-ZAP-Addon</repo>
+        <date>2026-12-23</date>
+        <size>892822</size>
+        <not-before-version>2.16.0</not-before-version>
+        <dependencies>
+            <addons>
+                <addon>
+                    <id>graaljs</id>
+                    <version>&gt;= 0.9.0</version>
+                </addon>
+            </addons>
+        </dependencies>
+    </addon_decodebox>
     <addon>dev</addon>
     <addon_dev>
         <name>Dev Add-on</name>
