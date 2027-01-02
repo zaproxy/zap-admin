@@ -2856,19 +2856,19 @@ are raised on the correct URL, previously the URL was truncated at the encoded h
         <name>Retire.js</name>
         <description>Use Retire.js to identify vulnerable or out-dated JavaScript packages.</description>
         <author>Nikita Mundhada and the ZAP Dev Team</author>
-        <version>0.71.0</version>
-        <file>retire-release-0.71.0.zap</file>
+        <version>0.72.0</version>
+        <file>retire-release-0.72.0.zap</file>
         <status>release</status>
         <changes>&lt;h3&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Updated with upstream retire.js pattern changes.&lt;/li&gt;
 &lt;/ul&gt;</changes>
-        <url>https://github.com/zaproxy/zap-extensions/releases/download/retire-v0.71.0/retire-release-0.71.0.zap</url>
-        <hash>SHA-256:a1a5877f2f8de02e70d53cf6724ff127396eb9ec6a9320b06ba30b4d8b49897b</hash>
+        <url>https://github.com/zaproxy/zap-extensions/releases/download/retire-v0.72.0/retire-release-0.72.0.zap</url>
+        <hash>SHA-256:b8fe062266b95a30d900419ad4248b8cbeb3b79a9eb3e6cb3a2aa805529bd5ad</hash>
         <info>https://www.zaproxy.org/docs/desktop/addons/retire.js/</info>
         <repo>https://github.com/zaproxy/zap-extensions/</repo>
-        <date>2026-12-18</date>
-        <size>1056865</size>
+        <date>2027-01-02</date>
+        <size>1058413</size>
         <not-before-version>2.17.0</not-before-version>
         <dependencies>
             <addons>
